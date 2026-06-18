@@ -324,7 +324,7 @@ uint8_t Adafruit_VL53L7CX::getPowerMode(void) {
  * @param new_address New 7-bit I2C address
  * @return true on success
  */
-bool Adafruit_VL53L7CX::setAddress(uint8_t new_address) {
+bool Adafruit_VL53L7CX::setAddress(uint8_t new_address, TwoWire* wire) {
   if (!_initialized) {
     return false;
   }
@@ -349,7 +349,7 @@ bool Adafruit_VL53L7CX::setAddress(uint8_t new_address) {
   }
   // Sensor is now at new_address — switch our I2C device
   delete _i2c_dev;
-  _i2c_dev = new Adafruit_I2CDevice(new_address, &Wire);
+  _i2c_dev = new Adafruit_I2CDevice(new_address, wire);
   _config.platform.address = new_address;
   _config.platform.i2c_dev = _i2c_dev;
   if (!_i2c_dev->begin()) {

@@ -65,7 +65,7 @@ class Adafruit_VL53L7CX {
   bool setPowerMode(uint8_t mode);
   uint8_t getPowerMode(void);
 
-  bool setAddress(uint8_t new_address);
+  bool setAddress(uint8_t new_address, TwoWire* wire);
 
   // Detection Thresholds
   bool setDetectionThresholdsEnable(bool enable);
